@@ -18,6 +18,11 @@ export { StatusTag } from './components/StatusTag';
 export { RoleTag, ROLE_COLORS } from './components/RoleTag';
 export { EmptyState } from './components/EmptyState';
 
+// ── Web 通用布局组件（L1-1 · 自 admin-web/desktop 下沉）──
+export { default as PageLoading, type PageLoadingProps } from './components/PageLoading';
+export { ErrorBoundary, type ErrorBoundaryProps } from './components/ErrorBoundary';
+export { AuthGuard, type AuthGuardProps } from './components/AuthGuard';
+
 export { truncateText, formatBytes, formatNumber, formatRelativeTime } from './utils/format';
 
 // ── 大屏（datav）组件与主题 —— 2026-08-25 从驾驶舱下沉 packages/ui ──
@@ -42,5 +47,7 @@ export { default as EChart, type EChartProps } from './components/EChart';
 export { useElementSize, cockpitColumns, cockpitScale, type ElementSize } from './hooks/useElementSize';
 export { usePolling } from './hooks/usePolling';
 export { useClock } from './hooks/useClock';
+export { useApiError } from './hooks/useApiError';
+export { usePaged, type PagedResult, type UsePaged } from './hooks/usePaged';
 
 export type { HealthStatus, StatusMeta, RoleTagColor } from '@lieshoucloud/types';
