@@ -62,10 +62,10 @@ public class GlobalExceptionHandler {
     return body(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, e.getMessage());
   }
 
-  /** 业务规则冲突（已认领 / 状态机冲突 / 不可转化等）→ 409 */
+  /** 业务规则冲突（已认领 / 状态机冲突 / 不可转化等）→ 409 BUSINESS_CONFLICT（契约码稳定） */
   @ExceptionHandler(IllegalStateException.class)
   public ResponseEntity<Map<String, String>> onConflict(IllegalStateException e) {
-    return body(HttpStatus.CONFLICT, ErrorCode.CONFLICT, e.getMessage());
+    return body(HttpStatus.CONFLICT, "BUSINESS_CONFLICT", e.getMessage());
   }
 
   /** 非法参数 / 请求体不可读 / 方法不支持 → 400 */
