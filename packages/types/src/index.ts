@@ -23,6 +23,12 @@ export type ApiResponse<T> = {
 /** 健康状态 / 跨端共享 */
 export type HealthStatus = "up" | "down" | "degraded";
 
+/**
+ * 行业能力 ID（客户定制层与行业层解耦的公共契约 · 2026-09）.
+ * 行业层（LieShouCloudPro-industry 包）提供能力；客户 Edition 声明启用哪些行业。
+ */
+export type IndustryId = "generic" | "edu" | "legal" | "iot";
+
 /** 状态 → 中文文本 + antd Tag 颜色（共享给 ui 包的 StatusTag） */
 export interface StatusMeta {
   text: string;
