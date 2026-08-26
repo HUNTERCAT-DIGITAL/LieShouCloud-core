@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
+import cn.huntercat.lieshoucloudpro.common.web.TenantHeaders;
 import cn.huntercat.lieshoucloudpro.user.domain.AuditLog;
 import cn.huntercat.lieshoucloudpro.user.domain.Role;
 import cn.huntercat.lieshoucloudpro.user.domain.RoleRepository;
@@ -83,7 +84,7 @@ public class UserController {
               value = "X-User-Roles",
               required = false)
           String rolesHeader) {
-    Long tid = parseTenantHeader(tenantHeader);
+    Long tid = TenantHeaders.parseLong(tenantHeader);
     // 租户内请求强制过滤（ADR-0022 安全关键）：只能看自己租户的用户
     if (tid != null) {
       return ResponseEntity.ok(repo.findByTenantId(tid));
@@ -107,7 +108,7 @@ public class UserController {
               value = "X-User-Roles",
               required = false)
           String rolesHeader) {
-    Long tid = parseTenantHeader(tenantHeader);
+    Long tid = TenantHeaders.parseLong(tenantHeader);
     if (tid != null) {
       return ResponseEntity.ok(repo.countByTenantId(tid));
     }
@@ -132,7 +133,7 @@ public class UserController {
               value = "X-Tenant-Id",
               required = false)
           String tenantHeader) {
-    Long tid = parseTenantHeader(tenantHeader);
+    Long tid = TenantHeaders.parseLong(tenantHeader);
     return repo.findById(id)
         .filter(u -> tenantMatches(u, tid))
         .map(ResponseEntity::ok)
@@ -154,7 +155,7 @@ public class UserController {
       @org.springframework.web.bind.annotation.RequestHeader(value = "X-User-Id", required = false)
           String userIdHeader,
       jakarta.servlet.http.HttpServletRequest req) {
-    Long forcedTenantId = parseTenantHeader(tenantHeader);
+    Long forcedTenantId = TenantHeaders.parseLong(tenantHeader);
     Tenant tenant = null;
     String role = "USER";
     if (body.inviteCode() != null && !body.inviteCode().isBlank()) {
@@ -247,7 +248,7 @@ public class UserController {
       @org.springframework.web.bind.annotation.RequestHeader(value = "X-User-Id", required = false)
           String userIdHeader,
       jakarta.servlet.http.HttpServletRequest req) {
-    Long tid = parseTenantHeader(tenantHeader);
+    Long tid = TenantHeaders.parseLong(tenantHeader);
     java.util.Optional<User> opt = repo.findById(id);
     if (opt.isEmpty() || !tenantMatches(opt.get(), tid)) {
       // 不存在或跨租户 → 404（不泄露存在性）
@@ -310,7 +311,7 @@ public class UserController {
       @org.springframework.web.bind.annotation.RequestHeader(value = "X-User-Id", required = false)
           String userIdHeader,
       jakarta.servlet.http.HttpServletRequest req) {
-    Long tid = parseTenantHeader(tenantHeader);
+    Long tid = TenantHeaders.parseLong(tenantHeader);
     java.util.Optional<User> opt = repo.findById(id);
     if (opt.isEmpty() || !tenantMatches(opt.get(), tid)) {
       return ResponseEntity.notFound().build();
@@ -333,14 +334,6 @@ public class UserController {
   // ============================================================
 
   /** 解析 X-Tenant-Id header（非法/空 → null = 平台上下文） */
-  private Long parseTenantHeader(String value) {
-    if (value == null || value.isBlank()) return null;
-    try {
-      return Long.parseLong(value);
-    } catch (NumberFormatException e) {
-      return null;
-    }
-  }
 
   /** 资源是否属于当前租户（无租户上下文 = 平台管理，放行） */
   private boolean tenantMatches(User u, Long tenantHeader) {

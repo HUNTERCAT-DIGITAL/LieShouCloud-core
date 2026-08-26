@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
+import cn.huntercat.lieshoucloudpro.common.web.TenantHeaders;
 import cn.huntercat.lieshoucloudpro.user.domain.AuditLog;
 import cn.huntercat.lieshoucloudpro.user.domain.Tenant;
 import cn.huntercat.lieshoucloudpro.user.domain.TenantRepository;
@@ -166,8 +167,8 @@ public class TenantController {
     Tenant t = new Tenant(body.name(), body.code(), edition);
     Tenant saved = repo.save(t);
     audit.recordSuccess(
-        parseLong(tenantHeader),
-        parseLong(userIdHeader),
+        TenantHeaders.parseLong(tenantHeader),
+        TenantHeaders.parseLong(userIdHeader),
         AuditLog.Action.CREATE,
         "TENANT",
         saved.getId(),
@@ -223,8 +224,8 @@ public class TenantController {
               }
               Tenant saved = repo.save(t);
               audit.recordSuccess(
-                  parseLong(tenantHeader),
-                  parseLong(userIdHeader),
+                  TenantHeaders.parseLong(tenantHeader),
+                  TenantHeaders.parseLong(userIdHeader),
                   AuditLog.Action.UPDATE,
                   "TENANT",
                   saved.getId(),
@@ -276,23 +277,14 @@ public class TenantController {
     Tenant t = opt.get();
     repo.delete(t);
     audit.recordSuccess(
-        parseLong(tenantHeader),
-        parseLong(userIdHeader),
+        TenantHeaders.parseLong(tenantHeader),
+        TenantHeaders.parseLong(userIdHeader),
         AuditLog.Action.DELETE,
         "TENANT",
         id,
         "删除租户 " + t.getName() + " (" + t.getCode() + ")",
         req);
     return ResponseEntity.noContent().build();
-  }
-
-  private static Long parseLong(String s) {
-    if (s == null || s.isBlank()) return null;
-    try {
-      return Long.parseLong(s.trim());
-    } catch (NumberFormatException e) {
-      return null;
-    }
   }
 
   private ResponseEntity<Object> forbidden() {

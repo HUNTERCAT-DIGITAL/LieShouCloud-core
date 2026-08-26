@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import cn.huntercat.lieshoucloudpro.common.web.TenantHeaders;
 import cn.huntercat.lieshoucloudpro.user.domain.AuditLog;
 import cn.huntercat.lieshoucloudpro.user.domain.AuditLog.Action;
 import cn.huntercat.lieshoucloudpro.user.domain.AuditLogRepository;
@@ -47,7 +48,7 @@ public class AuditController {
       @RequestParam(required = false) String resourceType,
       @RequestParam(required = false) String outcome,
       @RequestParam(defaultValue = "100") int limit) {
-    Long tid = parseTenantHeader(tenantHeader);
+    Long tid = TenantHeaders.parseLong(tenantHeader);
     if (tid == null && !AuthRoles.hasAny(rolesHeader, AuthRoles.PLATFORM_ADMIN)) {
       return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "FORBIDDEN"));
     }
@@ -77,20 +78,11 @@ public class AuditController {
   public ResponseEntity<?> count(
       @RequestHeader(value = "X-Tenant-Id", required = false) String tenantHeader,
       @RequestHeader(value = "X-User-Roles", required = false) String rolesHeader) {
-    Long tid = parseTenantHeader(tenantHeader);
+    Long tid = TenantHeaders.parseLong(tenantHeader);
     if (tid == null && !AuthRoles.hasAny(rolesHeader, AuthRoles.PLATFORM_ADMIN)) {
       return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "FORBIDDEN"));
     }
     return ResponseEntity.ok(tid != null ? repo.countByTenantId(tid) : repo.count());
-  }
-
-  private static Long parseTenantHeader(String h) {
-    if (h == null || h.isBlank()) return null;
-    try {
-      return Long.parseLong(h.trim());
-    } catch (NumberFormatException e) {
-      return null;
-    }
   }
 
   private static Action parseAction(String s) {
