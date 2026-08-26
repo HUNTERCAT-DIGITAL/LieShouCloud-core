@@ -103,6 +103,12 @@
             <artifactId>lieshoucloud-common</artifactId>
         </dependency>
 
+        <!-- JWT 共享模块（HS256 单一事实源 · Bottom-Up） -->
+        <dependency>
+            <groupId>cn.huntercat</groupId>
+            <artifactId>lieshoucloud-jwt-support</artifactId>
+        </dependency>
+
         <!-- Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

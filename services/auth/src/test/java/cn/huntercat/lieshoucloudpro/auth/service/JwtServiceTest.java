@@ -17,8 +17,12 @@ class JwtServiceTest {
 
   @BeforeEach
   void setUp() {
-    jwt = new JwtService("test-secret-must-be-at-least-32-bytes-long-1234", 1800L, 604800L, "test");
-    jwt.init();
+    jwt =
+        new JwtService(
+            new cn.huntercat.lieshoucloudpro.jwt.JwtSupport(
+                "test-secret-must-be-at-least-32-bytes-long-1234", "test"),
+            1800L,
+            604800L);
   }
 
   @Test
@@ -55,9 +59,8 @@ class JwtServiceTest {
 
   @Test
   void shortSecret_failsAtInit() {
-    JwtService bad = new JwtService("too-short", 1800L, 604800L, "test");
     try {
-      bad.init();
+      new cn.huntercat.lieshoucloudpro.jwt.JwtSupport("too-short", "test");
       org.junit.jupiter.api.Assertions.fail("Should have thrown IllegalStateException");
     } catch (IllegalStateException e) {
       assertTrue(e.getMessage().contains("JWT_SECRET"));

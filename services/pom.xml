@@ -14,6 +14,7 @@
 
     <modules>
         <module>common</module>
+        <module>jwt-support</module>
         <module>gateway</module>
         <module>user</module>
         <module>admin</module>
@@ -155,6 +156,12 @@
             <dependency>
                 <groupId>cn.huntercat</groupId>
                 <artifactId>lieshoucloud-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!-- JWT 共享模块（HS256 单一事实源 · auth 签发 / gateway 验证） -->
+            <dependency>
+                <groupId>cn.huntercat</groupId>
+                <artifactId>lieshoucloud-jwt-support</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

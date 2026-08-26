@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import cn.huntercat.lieshoucloudpro.gateway.config.ApiErrorWriter;
+import cn.huntercat.lieshoucloudpro.jwt.JwtSupport;
 import io.jsonwebtoken.Claims;
 import java.util.List;
 import reactor.core.publisher.Mono;
@@ -39,9 +40,9 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
   private static final String HDR_X_TENANT_ID = "X-Tenant-Id";
   private static final String HDR_X_TENANT_CODE = "X-Tenant-Code";
 
-  private final JwtService jwt;
+  private final JwtSupport jwt;
 
-  public AuthenticationFilter(JwtService jwt) {
+  public AuthenticationFilter(JwtSupport jwt) {
     this.jwt = jwt;
   }
 
