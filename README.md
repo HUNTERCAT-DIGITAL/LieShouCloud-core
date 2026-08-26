@@ -1,4 +1,4 @@
-# LieShouCloud · 猎手云（开源核心版）
+# LieShouCloud-core · 猎手云后端底座（开源组件）
 
 > **一套代码库，装配出任何行业、任何形态的企业数字化平台。**
 > 开源版是猎手云的技术底座；商业增强版（LieShouCloud Pro）在此基础上提供行业能力域（ERP / MES / IoT / 律所 / 教培…）。
