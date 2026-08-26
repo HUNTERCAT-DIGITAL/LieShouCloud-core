@@ -34,6 +34,12 @@
             <artifactId>spring-tx</artifactId>
         </dependency>
 
+        <!-- AOP：@Audited 审计切面 / @RequiresPermission 权限切面（aspectjweaver） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+
         <!-- 测试 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
