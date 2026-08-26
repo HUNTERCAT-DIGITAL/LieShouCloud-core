@@ -1,10 +1,8 @@
 package cn.huntercat.lieshoucloudpro.gateway.security;
 
 import org.springframework.core.Ordered;
-import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
@@ -15,8 +13,8 @@ import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import cn.huntercat.lieshoucloudpro.gateway.config.ApiErrorWriter;
 import io.jsonwebtoken.Claims;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import reactor.core.publisher.Mono;
 
@@ -59,11 +57,19 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
     // 鉴权
     String auth = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
     if (auth == null || !auth.startsWith(BEARER_PREFIX)) {
-      return onError(exchange, HttpStatus.UNAUTHORIZED, "{\"error\":\"MISSING_BEARER_TOKEN\"}");
+      return ApiErrorWriter.write(
+          exchange.getResponse(),
+          HttpStatus.UNAUTHORIZED,
+          "MISSING_BEARER_TOKEN",
+          "缺少 Bearer Token");
     }
     String token = auth.substring(BEARER_PREFIX.length()).trim();
     if (!jwt.validate(token)) {
-      return onError(exchange, HttpStatus.UNAUTHORIZED, "{\"error\":\"INVALID_OR_EXPIRED_TOKEN\"}");
+      return ApiErrorWriter.write(
+          exchange.getResponse(),
+          HttpStatus.UNAUTHORIZED,
+          "INVALID_OR_EXPIRED_TOKEN",
+          "登录已过期，请重新登录");
     }
 
     Claims claims;
@@ -71,7 +77,8 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
       claims = jwt.parse(token);
     } catch (Exception e) {
       log.warn("Failed to parse JWT claims for path {}: {}", path, e.getMessage());
-      return onError(exchange, HttpStatus.UNAUTHORIZED, "{\"error\":\"MALFORMED_TOKEN\"}");
+      return ApiErrorWriter.write(
+          exchange.getResponse(), HttpStatus.UNAUTHORIZED, "MALFORMED_TOKEN", "Token 格式非法");
     }
 
     Long uid = claims.get("uid", Long.class);
@@ -121,13 +128,5 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
         || path.startsWith("/api/iot/photos/")
         // Nacos 注册回调 (Spring Cloud 心跳/注册)
         || path.startsWith("/nacos/");
-  }
-
-  private Mono<Void> onError(ServerWebExchange exchange, HttpStatus status, String jsonBody) {
-    exchange.getResponse().setStatusCode(status);
-    exchange.getResponse().getHeaders().setContentType(MediaType.APPLICATION_JSON);
-    DataBuffer buffer =
-        exchange.getResponse().bufferFactory().wrap(jsonBody.getBytes(StandardCharsets.UTF_8));
-    return exchange.getResponse().writeWith(Mono.just(buffer));
   }
 }
