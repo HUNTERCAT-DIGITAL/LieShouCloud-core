@@ -2,5 +2,12 @@
   "name": "@lieshoucloud/config",
   "version": "0.0.0",
   "private": true,
-  "description": "Shared TS / lint / prettier config for monorepo (Phase 4 monorepo upgrade)."
+  "description": "Shared TS / lint / prettier config + 运行时常量（L0-3：环境变量/API base/租户统一出口）.",
+  "type": "module",
+  "main": "./src/runtime.ts",
+  "types": "./src/runtime.ts",
+  "exports": {
+    ".": "./src/runtime.ts",
+    "./tsconfig.base.json": "./tsconfig.base.json"
+  }
 }
