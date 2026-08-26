@@ -13,6 +13,7 @@
     <description>LieShouCloud open-source core services parent</description>
 
     <modules>
+        <module>common</module>
         <module>gateway</module>
         <module>user</module>
         <module>admin</module>
@@ -148,6 +149,13 @@
                 <artifactId>jjwt-jackson</artifactId>
                 <version>${jjwt.version}</version>
                 <scope>runtime</scope>
+            </dependency>
+
+            <!-- 底座共享模块（L2-1 · Bottom-Up）：统一异常体契约 -->
+            <dependency>
+                <groupId>cn.huntercat</groupId>
+                <artifactId>lieshoucloud-common</artifactId>
+                <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

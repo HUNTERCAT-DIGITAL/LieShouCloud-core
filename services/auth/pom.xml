@@ -97,6 +97,11 @@
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         </dependency>
+        <!-- 底座共享：统一异常体 + 全局异常处理器（L2-1 · Bottom-Up） -->
+        <dependency>
+            <groupId>cn.huntercat</groupId>
+            <artifactId>lieshoucloud-common</artifactId>
+        </dependency>
 
         <!-- Test -->
         <dependency>

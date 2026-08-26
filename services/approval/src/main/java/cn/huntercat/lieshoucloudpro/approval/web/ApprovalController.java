@@ -25,6 +25,8 @@ import cn.huntercat.lieshoucloudpro.approval.feign.UserQueryClient;
 import cn.huntercat.lieshoucloudpro.approval.feign.UserView;
 import cn.huntercat.lieshoucloudpro.approval.service.ApprovalAuditService;
 import cn.huntercat.lieshoucloudpro.approval.service.ApprovalNotifier;
+import cn.huntercat.lieshoucloudpro.common.api.BaseException;
+import cn.huntercat.lieshoucloudpro.common.api.TenantContextRequiredException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -448,16 +450,16 @@ public class ApprovalController {
   }
 
   /** 404（跨租户或不存在，统一走 404 防枚举） */
-  static class NotFoundException extends RuntimeException {
+  static class NotFoundException extends BaseException {
     NotFoundException(String message) {
-      super(message);
+      super("NOT_FOUND", org.springframework.http.HttpStatus.NOT_FOUND, message);
     }
   }
 
   /** 400：审批人无法解析（业务挂接自动触发时租户无用户 / user 服务不可用） */
-  static class ApproverResolveException extends RuntimeException {
+  static class ApproverResolveException extends BaseException {
     ApproverResolveException(String message) {
-      super(message);
+      super("APPROVER_RESOLVE_FAILED", org.springframework.http.HttpStatus.BAD_REQUEST, message);
     }
   }
 

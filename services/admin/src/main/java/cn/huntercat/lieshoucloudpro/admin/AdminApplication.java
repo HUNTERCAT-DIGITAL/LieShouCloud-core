@@ -22,7 +22,7 @@ import io.swagger.v3.oas.annotations.servers.Server;
  *   <li>{@link OpenAPIDefinition} —— Phase 5 SpringDoc 元信息
  * </ul>
  */
-@SpringBootApplication(scanBasePackages = "cn.huntercat.lieshoucloudpro.admin")
+@SpringBootApplication(scanBasePackages = "cn.huntercat.lieshoucloudpro")
 @EnableDiscoveryClient
 @EnableFeignClients(basePackages = "cn.huntercat.lieshoucloudpro.admin.feign")
 @OpenAPIDefinition(
