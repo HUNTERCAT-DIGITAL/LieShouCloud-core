@@ -29,7 +29,7 @@ import java.util.List;
     properties = {
       "spring.cloud.nacos.discovery.enabled=false",
       "spring.cloud.nacos.discovery.register-enabled=false",
-      "app.jwt.secret=test-secret-must-be-at-least-32-bytes-long-1234"
+      "app.jwt.secret=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     })
 @DisplayName("AuthService.switchTenant（集团版子公司切换）")
 class AuthServiceSwitchTest {

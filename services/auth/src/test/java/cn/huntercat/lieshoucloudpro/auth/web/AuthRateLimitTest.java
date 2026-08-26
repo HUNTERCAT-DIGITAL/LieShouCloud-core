@@ -31,7 +31,7 @@ import cn.huntercat.lieshoucloudpro.auth.web.dto.AuthDtos.TokenResponse;
     properties = {
       "spring.cloud.nacos.discovery.enabled=false",
       "spring.cloud.nacos.discovery.register-enabled=false",
-      "app.jwt.secret=test-secret-must-be-at-least-32-bytes-long-1234"
+      "app.jwt.secret=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     })
 @AutoConfigureMockMvc
 @DisplayName("Auth RateLimiter（Resilience4j 限流）")
