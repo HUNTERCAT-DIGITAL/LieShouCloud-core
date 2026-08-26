@@ -4,10 +4,10 @@
 
 ## 项目定位（重要）
 
-本仓库是 **LieShouCloud 的技术底座**（core：gateway / auth / user / admin / approval + 前端共享 packages）。
+本仓库是 **LieShouCloud 的后端技术底座**（core：gateway / auth / user / admin / approval / common）。前端共享层（`@lieshoucloud/{api-client,config,types,ui}`）已拆分到独立开源仓 [LieShouCloud-web](https://github.com/HUNTERCAT-DIGITAL/LieShouCloud-web)。
 
-- ✅ **欢迎贡献**：bug 修复、测试、文档、性能优化、架构改进、新前端入口、通用能力（如新的 RBAC 策略、审批节点类型）
-- ❌ **不在本仓库范围**：行业业务模块（ERP/MES/IoT/律所等）属于商业版 LieShouCloud Pro。如果你有行业需求想法，欢迎在 Discussion 讨论
+- ✅ **欢迎贡献**：bug 修复、测试、文档、性能优化、架构改进、通用后端能力（如新的 RBAC 策略、审批节点类型）
+- ❌ **不在本仓库范围**：前端共享层（见 LieShouCloud-web）；行业业务模块（ERP/MES/IoT/律所等）属于商业版 LieShouCloud Pro。如果你有行业需求想法，欢迎在 Discussion 讨论
 
 ## 开发环境
 
@@ -15,7 +15,6 @@
 | ---------- | ----------- |
 | JDK        | 21          |
 | Maven      | 3.9+        |
-| Node.js    | 22+（pnpm） |
 | PostgreSQL | 16          |
 | Nacos      | 2.x         |
 

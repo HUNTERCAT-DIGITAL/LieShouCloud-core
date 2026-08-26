@@ -305,7 +305,7 @@ deploy/
 
 ## 10. 前端多入口（复用现有模式）
 
-现有 `apps/`（admin / desktop / mini-program / mobile）+ `packages/{ui, api-client, config, types}` 的多入口模式直接套用：**一个后端 API 服务所有前端入口，入口差异 = 路由 / 菜单 / 主题，数据权限由 RBAC 控制。**
+现有 `apps/`（admin / desktop / mini-program / mobile）+ 前端共享层（`@lieshoucloud/{ui, api-client, config, types}`，独立开源仓 [LieShouCloud-web](https://github.com/HUNTERCAT-DIGITAL/LieShouCloud-web)）的多入口模式直接套用：**一个后端 API 服务所有前端入口，入口差异 = 路由 / 菜单 / 主题，数据权限由 RBAC 控制。**
 
 | 行业        | 前端入口                                                                 |
 | ----------- | ------------------------------------------------------------------------ |

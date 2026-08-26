@@ -7,7 +7,6 @@
   <img src="https://img.shields.io/badge/Java-21-orange" alt="Java 21"/>
   <img src="https://img.shields.io/badge/Spring%20Boot-3.5-blue" alt="Spring Boot 3.5"/>
   <img src="https://img.shields.io/badge/Spring%20Cloud-2023.0-purple" alt="Spring Cloud 2023.0"/>
-  <img src="https://img.shields.io/badge/React-19-61dafb" alt="React 19"/>
   <img src="https://img.shields.io/badge/PostgreSQL%20%26%20MySQL-green" alt="PG & MySQL"/>
   <img src="https://img.shields.io/badge/License-Apache--2.0-brightgreen" alt="Apache-2.0"/>
 </p>
@@ -37,11 +36,10 @@ LieShouCloud 用一套架构解决这个问题——**能力域 + 四维正交�
 | 🔄 **模块化单体 → 微服务** | 服务间调用走"接口 + 双实现"（进程内 / Feign），`app.deploy-mode` 一键切换，业务代码零改动 |
 | 🗄️ **多数据库可移植**      | 业务只写 JPA，Hibernate 6 自动适配方言；CI 用 Testcontainers 双库矩阵兜底                 |
 | 🔐 **私有化交付体系**      | License 离线授权、离线升级包、可选心跳上报                                                |
-| 🖥️ **多前端入口**          | 共享 packages（ui / api-client / types），一个后端 API 服务所有终端                       |
 
 ## 📦 包含内容（开源范围）
 
-本仓库包含**技术底座与通用能力**：
+本仓库包含**技术底座（后端）**；前端共享层已拆分为独立开源仓 [LieShouCloud-web](https://github.com/HUNTERCAT-DIGITAL/LieShouCloud-web)。
 
 ```
 services/           Spring Cloud 微服务（core 底座）
@@ -49,24 +47,25 @@ services/           Spring Cloud 微服务（core 底座）
 ├── auth/           认证：JWT · 登录
 ├── user/           用户 / 组织 / 角色 / 权限（RBAC）
 ├── admin/          管理后台 API
-└── approval/       审批流引擎（含 Feign 跨服务调用范例）
+├── approval/       审批流引擎（含 Feign 跨服务调用范例）
+└── common/         共享契约：统一异常体 / 错误码 / 全局异常处理
 
-packages/           前端共享库：ui · api-client · config · types
 deploy/             部署模板：docker-compose · Nacos 配置
 docs/               架构文档（本仓库的"说明书"）
 examples/           Demo 示例
 ```
 
-> **不在本仓库内**（LieShouCloud Pro 商业版）：行业能力域（crm / erp / mes / iot / legal / edu…）、客户交付档案、私有化商业组件。能力域边界即开源/闭源边界，商业版通过稳定接口 API 在本仓库之上扩展。
+> **不在本仓库内**：
+> - 前端共享层（`@lieshoucloud/{api-client,config,types,ui}`）→ [LieShouCloud-web](https://github.com/HUNTERCAT-DIGITAL/LieShouCloud-web)，各前端终端经 submodule 消费
+> - 行业能力域（crm / erp / mes / iot / legal / edu…）、客户交付档案、私有化商业组件 → LieShouCloud Pro 商业版。能力域边界即开源/闭源边界，商业版通过稳定接口 API 在本仓库之上扩展。
 
 ## 🚀 快速开始
 
 ### 前置要求
 
-- JDK 21、Maven 3.9+、Node.js 22+（pnpm）
-- Docker（可选，用于数据库/微服务一键启动）
+- JDK 21、Maven 3.9+
 
-### 后端（微服务模式）
+### 微服务模式
 
 ```bash
 # 1. 启动基础设施（PostgreSQL + Nacos）
@@ -88,17 +87,10 @@ java -jar auth/target/*.jar
 java -jar app-monolith/target/*.jar --spring.profiles.active=monolith
 ```
 
-### 前端
-
-```bash
-pnpm install
-pnpm dev            # 启动 admin 开发入口
-```
-
 ## 📖 文档
 
 - [架构总纲（一码多产模型）](docs/ARCHITECTURE.md) —— 建议从这里读起
-- PRODUCT.md / SECURITY.md / DATA_SECURITY.md / OPERATIONS.md —— 产品、安全、运维规范
+- 前端共享层使用 → [LieShouCloud-web](https://github.com/HUNTERCAT-DIGITAL/LieShouCloud-web)
 
 ## 🤝 贡献
 
