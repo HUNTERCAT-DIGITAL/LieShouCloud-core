@@ -1,6 +1,7 @@
 package cn.huntercat.lieshoucloudpro.user.service;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Profile;
 import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -30,6 +31,8 @@ import java.nio.charset.StandardCharsets;
  */
 @Component
 @Profile("prod")
+// SMTP 条件创建（common SmtpMailConfig）：未配置 EMAIL_SMTP_HOST 时降级，不阻断启动（Bottom-Up 抽象）
+@ConditionalOnBean(JavaMailSender.class)
 public class SmtpEmailSender {
 
   private static final Logger log = LoggerFactory.getLogger(SmtpEmailSender.class);
